@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Environmental Monitoring System</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🏭 Smart Environmental Monitoring System</h1>
+        
+        <div class="sensor">
+            <div class="card">
+                <h2>🌡️ Temperature</h2>
+                <div class="value" id="temp">--°C</div>
+                <div id="temp_status"></div>
+            </div>
+            <div class="card">
+                <h2>💧 Humidity</h2>
+                <div class="value" id="hum">--%</div>
+                <div id="hum_status"></div>
+
+            </div>
+            <div class="card">
+                <h2>💡 Ambient light level</h2>
+                <div class="value" id="light">--%</div>
+                <div id="light_status"></div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>🎚️ Control Panel</h2>
+            <label>
+                Automatic mode<input type="checkbox" id="auto_mode" checked>
+            </label>
+            <div id="manual_controls">
+                <button id="led_btn" data-device="led">Light on/off</button>
+                <button id="buzzer_btn" data-device="buzzer">Alarm on/off</button>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>⚙️ Thresholds</h2>
+            <label>Temperature Alarm Threshold:<input type="number" id="temp_threshold" value="34.5"> °C</label>
+            <label>Light-on Brightness Threshold:<input type="number" id="light_threshold" value="3500"> %</label>
+            <button id="saveThresholds">Save</button>
+        </div>
+        
+    
+    <script src="../static/js/dashboard.js"></script>
+</body>
+</html>
